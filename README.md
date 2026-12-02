@@ -95,6 +95,29 @@ print(rows[["model", "p_value", "p_holm_static_only"]])
 
 The final report also compares RF and SVM on matched outer folds. Higher balanced accuracy and Yes recall for SVM during nested evaluation came with additional false positives; superiority was not statistically established. The study does not establish clinical utility or reliable independent generalization. Averaging static recordings did not improve mean balanced accuracy.
 
+### RF versus SVM p-value (post hoc, exploratory)
+
+The paper's RF-versus-SVM p = 0.5255 applies the same cross-validation-corrected paired t-test formula used in `compare()` to the five matched HW4 outer-fold balanced accuracies stored in the follow-up script as `HW4_FOLD_BA`. Run from the repository root after installing the dependencies. No dataset access or model fitting is required. This two-sided comparison is exploratory and unadjusted; the Holm adjustment above applies only to the two static B-versus-A comparisons.
+
+```python
+import math
+import sys
+import numpy as np
+from scipy import stats
+sys.path.insert(0, "HW5")
+from HW4_followup_feature_representations import HW4_FOLD_BA
+
+d = np.array(HW4_FOLD_BA["SVM"]) - np.array(HW4_FOLD_BA["RF"])
+k = len(d)
+correction = 1 / k + (1 / k) / (1 - 1 / k)  # 0.45
+t = d.mean() / math.sqrt(correction * d.var(ddof=1))
+p = 2 * stats.t.sf(abs(t), df=k - 1)
+print(f"SVM - RF: {100 * d.mean():.2f} pp, t = {t:.3f}, p = {p:.4f}")
+# SVM - RF: 5.95 pp, t = 0.695, p = 0.5255
+```
+
+The observed difference does not establish statistical superiority or equivalence.
+
 ## Dataset citation
 
 Bensoussan, Y., et al. (2026). *Bridge2AI-Voice Pediatric Dataset*, version 1.1.0. PhysioNet. [doi:10.13026/h995-bt35](https://doi.org/10.13026/h995-bt35).
