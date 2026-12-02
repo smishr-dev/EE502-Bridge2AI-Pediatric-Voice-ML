@@ -1,0 +1,10 @@
+# Direct dependencies recorded in the original project environments.
+# Python 3.10.12 was used; this is not a full cross-platform lockfile.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+imbalanced-learn==0.14.2
+scipy==1.15.3
+matplotlib==3.10.9
+joblib==1.6.0
+pyarrow==25.0.1

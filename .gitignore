@@ -1,0 +1,21 @@
+# Code-only allowlist. Ignore any newly generated data, logs, predictions,
+# model weights, notebooks, credentials and local environment files.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/HW3/
+!/HW4/
+!/HW5/
+/HW3/*
+/HW4/*
+/HW5/*
+!/HW3/load_data.py
+!/HW3/hw3_extended_27_questions.py
+!/HW3/hw3_extended_development_only.py
+!/HW3/hw3_oof_diagnostics.py
+!/HW3/hw3_professor_one_file.py
+!/HW3/hw3_professor_one_file_revised.py
+!/HW4/HW4_optimization_SMOTE_ADASYN.py
+!/HW4/HW4_SVM_Additional_Model.py
+!/HW5/HW4_followup_feature_representations.py
